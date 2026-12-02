@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { getWhatsappLink, navLinks } from "@/data/site";
+import { scrollToSection } from "@/lib/scrollToSection";
 import { SocialLinks } from "../SocialLinks/SocialLinks";
 
 export function Header() {
@@ -18,6 +19,14 @@ export function Header() {
   }, []);
 
   useEffect(() => {
+    if (window.location.hash) {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
+    }
+
     const sections = navLinks
       .map((link) => document.querySelector<HTMLElement>(link.href))
       .filter((section): section is HTMLElement => section !== null);
@@ -50,7 +59,15 @@ export function Header() {
       }`}
     >
       <div className={`relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 transition-[padding] duration-300 lg:px-12 ${scrolled ? "py-1" : "py-4"}`}>
-        <a href="#inicio" onClick={closeMenu} className="shrink-0 py-2 transition-opacity hover:opacity-80">
+        <a
+          href="#inicio"
+          onClick={(event) => {
+            event.preventDefault();
+            closeMenu();
+            scrollToSection("#inicio");
+          }}
+          className="shrink-0 py-2 transition-opacity hover:opacity-80"
+        >
           <Logo />
         </a>
         <nav aria-label="Navegação principal" className="hidden items-center gap-7 text-sm text-stone-600 lg:flex">
@@ -58,6 +75,10 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToSection(link.href);
+              }}
               aria-current={active === link.href ? "true" : undefined}
               className="relative py-2 transition hover:text-emerald-800 aria-[current]:text-emerald-900 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-emerald-700 after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current]:after:scale-x-100"
             >
@@ -92,7 +113,17 @@ export function Header() {
           }`}
         >
           {navLinks.map((link) => (
-            <a key={link.href} onClick={closeMenu} className="rounded-xl px-4 py-3 hover:bg-stone-50 aria-[current]:bg-emerald-50 aria-[current]:text-emerald-900" aria-current={active === link.href ? "true" : undefined} href={link.href}>
+            <a
+              key={link.href}
+              onClick={(event) => {
+                event.preventDefault();
+                closeMenu();
+                scrollToSection(link.href);
+              }}
+              className="rounded-xl px-4 py-3 hover:bg-stone-50 aria-[current]:bg-emerald-50 aria-[current]:text-emerald-900"
+              aria-current={active === link.href ? "true" : undefined}
+              href={link.href}
+            >
               {link.label}
             </a>
           ))}

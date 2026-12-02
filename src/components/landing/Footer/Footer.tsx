@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { navLinks, siteConfig } from "@/data/site";
+import { scrollToSection } from "@/lib/scrollToSection";
 import { SocialLinks, socialChannels } from "../SocialLinks/SocialLinks";
 
 export function Footer() {
@@ -16,7 +19,18 @@ export function Footer() {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-stone-400">Navegação</p>
           <ul className="mt-3 grid gap-1">
             {navLinks.map((link) => (
-              <li key={link.href}><a href={link.href} className="inline-flex min-h-9 items-center transition hover:text-white">{link.label}</a></li>
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    scrollToSection(link.href);
+                  }}
+                  className="inline-flex min-h-9 items-center transition hover:text-white"
+                >
+                  {link.label}
+                </a>
+              </li>
             ))}
           </ul>
         </nav>
@@ -39,7 +53,16 @@ export function Footer() {
           As informações deste site não substituem uma consulta individual.{" "}
           <Link href="/privacidade" className="underline decoration-stone-600 underline-offset-4 transition hover:text-white">Política de privacidade</Link>
         </p>
-        <a href="#inicio" className="inline-flex min-h-11 items-center transition hover:text-white">Voltar ao início ↑</a>
+        <a
+          href="#inicio"
+          onClick={(event) => {
+            event.preventDefault();
+            scrollToSection("#inicio");
+          }}
+          className="inline-flex min-h-11 items-center transition hover:text-white"
+        >
+          Voltar ao início ↑
+        </a>
       </div>
     </footer>
   );
